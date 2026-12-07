@@ -1,0 +1,22 @@
+PowderWraps image sidecar — AI disclosure
+========================================
+Filename: PWK261206ResortFriendsHoldingSkisSeedream-1080x1350.jpg
+PWK name: PWK261206ResortFriendsHoldingSkisSeedream
+Status: Approved, AI-generated. Approved by Dan on Dec 6, 2026 (America/Denver) for PowderWraps marketing use.
+
+AI-generated: yes
+Generator platform: Kittl
+Model: Seedream 5.5 HD (via Kittl)
+Original test file: powderwraps_seedream-5.5-hd.png
+Approval: Dan, Dec 6, 2026, 8:29 PM MT (America/Denver). Quote: "Use the ski ones for powder."
+Also authorized to post this week: Dan, Dec 6, 2026, 8:32 PM MT. Quote: "Post the ski shots this week on powder wraps."
+
+Role: IG-ready 1080x1350 (4:5) JPEG
+Native / master size: 1080x1350
+Retouch (hand, no new generations):
+Removed purple rectangular logo-like patch on the right man's grey cap (cloned nearby cap fabric). Removed Oakley logo on the left man's goggle strap (cloned adjacent strap texture). Removed faint letter-like marks on the cream lower topsheet of the left wrap, just above the binding (inpainted).
+
+Ski-base check:
+Two wrap topsheets face the camera (teal/purple marble and mountain landscape). A third pale/light ski tip peeks between them; it appears to be a blank light topsheet or an unmarked light base. No graphics are visible on that tip or on any other base. The cream area on the left ski is the lower topsheet of the wrap, not a base.
+
+Do not post without the AI disclosure. Caption must end with a line such as "AI-generated image."

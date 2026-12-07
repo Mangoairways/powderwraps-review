@@ -1,0 +1,22 @@
+PowderWraps image sidecar — AI disclosure
+========================================
+Filename: PWK261206ResortFriendsHoldingSkisNanoBanana-1080x1350.jpg
+PWK name: PWK261206ResortFriendsHoldingSkisNanoBanana
+Status: Approved, AI-generated. Approved by Dan on Dec 6, 2026 (America/Denver) for PowderWraps marketing use.
+
+AI-generated: yes
+Generator platform: Kittl
+Model: Nano Banana 2.1 4K (via Kittl)
+Original test file: powderwraps_nano-banana-2.1-4k.png
+Approval: Dan, Dec 6, 2026, 8:29 PM MT (America/Denver). Quote: "Use the ski ones for powder."
+Also authorized to post this week: Dan, Dec 6, 2026, 8:32 PM MT. Quote: "Post the ski shots this week on powder wraps."
+
+Role: IG-ready 1080x1350 (4:5) JPEG
+Native / master size: 1080x1350
+Retouch (hand, no new generations):
+Removed stylized white logo on the woman's outer (dark-blue) ski tip. Removed fake brand/spec text on the man's front-ski topsheet just above the binding.
+
+Ski-base check:
+FLAG: The man's outer/back ski tip appears to show a ski base (scuffed grey/black P-tex texture and an orange sidewall), not a wrap topsheet. No logo or graphic is visible on that base (only wear texture); nothing was painted out on the base itself. The woman's outer ski is a dark topsheet with a brand-like tip logo, which was retouched. All other visible faces are wrap topsheets.
+
+Do not post without the AI disclosure. Caption must end with a line such as "AI-generated image."

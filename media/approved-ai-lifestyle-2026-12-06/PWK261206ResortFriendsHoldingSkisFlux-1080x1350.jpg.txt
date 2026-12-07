@@ -1,0 +1,22 @@
+PowderWraps image sidecar — AI disclosure
+========================================
+Filename: PWK261206ResortFriendsHoldingSkisFlux-1080x1350.jpg
+PWK name: PWK261206ResortFriendsHoldingSkisFlux
+Status: Approved, AI-generated. Approved by Dan on Dec 6, 2026 (America/Denver) for PowderWraps marketing use.
+
+AI-generated: yes
+Generator platform: Kittl
+Model: Flux 3.1 Image 2K (via Kittl)
+Original test file: powderwraps_flux-3.1-2k.jpeg
+Approval: Dan, Dec 6, 2026, 8:29 PM MT (America/Denver). Quote: "Use the ski ones for powder."
+Also authorized to post this week: Dan, Dec 6, 2026, 8:32 PM MT. Quote: "Post the ski shots this week on powder wraps."
+
+Role: IG-ready 1080x1350 (4:5) JPEG
+Native / master size: 1080x1350
+Retouch (hand, no new generations):
+No logo-like marks or text artifacts required a retouch. Visible ski faces are topsheets with wrap art; no base graphics.
+
+Ski-base check:
+Visible ski faces are wrap topsheets (colorful paint-splatter wraps). Tips show normal black bumpers only. Tails in snow. No bases with graphics visible.
+
+Do not post without the AI disclosure. Caption must end with a line such as "AI-generated image."
