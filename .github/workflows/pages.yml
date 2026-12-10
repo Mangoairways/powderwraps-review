@@ -1,0 +1,65 @@
+# Publishes GitHub Pages from a GitHub Actions artifact that leaves out media/.
+# media/ (~770 MB of Buffer images/videos) stays in the repo untouched, so the
+# raw.githubusercontent.com URLs used by scheduled Buffer posts keep working.
+# The whole repo (~1.5 GB) is over the 1 GB GitHub Pages limit, which made the
+# legacy branch builds time out.
+name: Deploy review site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repo
+        uses: actions/checkout@v4
+
+      - name: Assemble _site (everything except media/)
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          git archive HEAD | tar -x -C _site
+          rm -rf _site/media _site/.github
+          touch _site/.nojekyll
+          echo "Top-level contents of _site:"
+          ls -la _site
+          bytes=$(du -sb _site | cut -f1)
+          echo "Site size: $bytes bytes ($(awk "BEGIN{printf \"%.1f\", $bytes/1000000}") MB)"
+          echo "### Pages site size: $(awk "BEGIN{printf \"%.1f\", $bytes/1000000}") MB" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$bytes" -gt 950000000 ]; then
+            echo "::error::Site is over 950 MB; refusing to deploy (GitHub Pages limit is 1 GB)."
+            exit 1
+          fi
+          for p in index.html rate/20261209-darktopo/index.html rate/20261210-lighttopo/index.html approved/index.html; do
+            test -f "_site/$p" || { echo "::error::Missing $p"; exit 1; }
+          done
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 1200000
