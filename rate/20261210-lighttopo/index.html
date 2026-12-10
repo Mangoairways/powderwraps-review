@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow,noarchive"/>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PowderWraps Rate Designs — 20261210-lighttopo</title>
+<style>
+  :root { --bg:#f4f4f2; --card:#fff; --ink:#111; --muted:#555; --line:#ddd; --keep:#0a7a3e; --maybe:#a15c00; --bad:#9b1c1c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  header { position:sticky; top:0; z-index:10; background:#111; color:#fff; padding:14px 18px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; }
+  header h1 { margin:0; font-size:16px; font-weight:700; }
+  header p { margin:0; font-size:12px; opacity:.85; max-width:620px; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; }
+  button { cursor:pointer; border:none; border-radius:8px; padding:10px 16px; font-weight:700; font-size:14px; }
+  #submitBtn { background:#fff; color:#111; }
+  #submitBtn:hover { background:#e8e8e8; }
+  #copyBtn { background:#333; color:#fff; }
+  main { max-width:880px; margin:0 auto; padding:16px; }
+  .legend { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:14px; font-size:13px; color:var(--muted); }
+  .legend strong { color:var(--ink); }
+  .section-h { margin:18px 0 10px; font-size:14px; font-weight:700; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px; display:grid; grid-template-columns: 88px 1fr; gap:14px; }
+  .card img { width:72px; height:auto; max-height:300px; object-fit:contain; background:#f0f0f0; border-radius:6px; }
+  .meta h2 { margin:0 0 4px; font-size:15px; }
+  .meta .motif { margin:0 0 6px; font-size:12px; color:var(--muted); }
+  .meta .hint { margin:0 0 10px; font-size:11px; color:#7a4a10; }
+  .rates { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+  .rates label { display:flex; align-items:center; gap:6px; border:1px solid var(--line); border-radius:999px; padding:6px 12px; font-size:13px; cursor:pointer; user-select:none; }
+  .rates input { accent-color:#111; }
+  .rates label.sel-0 { border-color:var(--bad); background:#fdecec; }
+  .rates label.sel-1 { border-color:var(--maybe); background:#fff4e5; }
+  .rates label.sel-2 { border-color:var(--keep); background:#e8f7ee; }
+  textarea { width:100%; min-height:64px; border:1px solid var(--line); border-radius:8px; padding:8px 10px; font:inherit; font-size:13px; resize:vertical; }
+  #toast { display:none; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#111; color:#fff; padding:12px 18px; border-radius:10px; font-size:13px; max-width:90vw; z-index:20; }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:20px; }
+
+  main { max-width:1100px; margin:0 auto; padding:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:16px; display:grid; grid-template-columns: minmax(220px, 320px) 1fr; gap:18px; align-items:start; }
+  .card .thumb-wrap { cursor:zoom-in; }
+  .card img { width:100%; height:auto; max-height:720px; object-fit:contain; background:#111; border-radius:8px; display:block; }
+  @media (max-width:720px){ .card { grid-template-columns: 1fr; } .card img { max-height:520px; } }
+  #lightbox { display:none; position:fixed; inset:0; z-index:50; background:rgba(0,0,0,.92); align-items:center; justify-content:center; padding:24px; cursor:zoom-out; }
+  #lightbox.open { display:flex; }
+  #lightbox img { max-width:min(96vw, 900px); max-height:94vh; object-fit:contain; border-radius:8px; }
+  #lightbox .hint { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); color:#ccc; font-size:12px; }
+
+
+  /* 20261210-lighttopo: one card = Graphic + Board + Spread pair + Matching pair (layout base from 20261013) — ski pair + board thumbs side by side above the meta */
+  main { max-width:1300px; }
+  .card { display:block; padding:16px; }
+  .card .pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px; }
+  .card .thumb-wrap { cursor:zoom-in; }
+  .card .thumb-wrap .cap { font-size:12px; color:var(--muted); margin:0 0 4px; }
+  .card img { width:100%; height:auto; max-height:none; object-fit:contain; background:#151515; border-radius:8px; display:block; }
+  @media (max-width:720px){ .card .pair { grid-template-columns:1fr; } }
+  #lightbox { padding:12px; }
+  #lightbox img { max-width:98vw; max-height:96vh; width:auto; height:auto; }
+  .card .quad { margin-bottom:14px; max-width:760px; }
+  .pwinfo { margin-top:8px; background:#f6f8fb; border:1px solid #ddd; border-radius:8px; padding:8px 10px; font-size:12px; line-height:1.5; text-align:left; }
+  .pwinfo summary { cursor:pointer; font-weight:700; margin-top:4px; }
+  .pwprompt { margin:4px 0 0; white-space:pre-wrap; word-break:break-word; }
+  .pwmis summary { color:#a3470a; }
+  .pwhint { color:#777; margin-top:4px; }
+  .card .quad img { background:#fff; }
+  .quad { max-width:100% !important; } .quad img { width:100% !important; max-width:100% !important; height:auto !important; max-height:none !important; }
+  #lightbox img { max-width:98vw !important; }
+</style>
+</head>
+<body>
+<a href="../../" style="position:fixed;left:10px;bottom:10px;z-index:30;background:#111;color:#fff;padding:8px 12px;border-radius:999px;font:600 12px -apple-system,Segoe UI,Arial,sans-serif;text-decoration:none;opacity:.85">← All packs</a>
+<header>
+  <div>
+    <h1>PowderWraps — Light Topo family (28 new house designs)</h1>
+    <p>Dan, Dec 10: the Dark Topo family redone on white (1–10) and beige/sand (11–20) grounds with dark ink, plus 8 color grounds (21–22 orange, 23–24 yellow, 25–26 red, 27–28 forest green). Each card: print art (Skis2 + Snowboard2 Master) · Skis2 Master on V7 · Snowboard2 Master on V7 · Crimson Peak Night Topo on the same mockups · 100% print-pixel crops. Magenta = binding zone (ski 40–60%, board 35–65%), preview only, never printed. Tap a card to enlarge. 2 Keep · 1 Maybe · 0 Bad. Nothing is listed until you pick.</p>
+  </div>
+  <div class="actions">
+    <button type="button" id="copyBtn">Copy payload</button>
+    <button type="button" id="submitBtn">Submit ratings</button>
+  </div>
+</header>
+<main>
+  <div class="legend" style="color:#111"><strong>All 28 at a glance</strong> (row 1 white, row 2 beige, row 3 = Crimson Peak reference then the 8 color grounds) — tap to enlarge.<div class="thumb-wrap" onclick="openLb('img/review_sheet.jpg')"><img src="img/review_sheet.jpg" alt="All 28 light/color topo designs on Skis2 and Snowboard2 Masters" style="width:100%;max-width:100%;height:auto;margin-top:8px;border-radius:8px"/></div>
+<p style="margin:10px 0 0"><strong>Don's top 5:</strong> #1 Paper Topo Index (the Crimson recipe on white — charcoal lines, crimson peak; safest), #11 Sandstone Index (same recipe on warm beige; the soft, premium look), #23 Goldenrod Survey (yellow with black contours and red index lines + filled peak; the loudest on snow), #25 Signal Red Topo (cream contours with a black filled peak on red; closest color-ground to Crimson's identity), #27 Forest Cartographer (forest green with cream ridges, gold index lines and compass; richest detail).</p>
+<p style="margin:6px 0 0;color:#555">0 AI generations · 0 Kittl tokens · print PNGs (150 ppi, no magenta) are in Drive: "Light Topo family 2026-12-10". Yellow, orange, red and green grounds are full-flood color: test-print before listing.</p></div>
+<div class="legend">
+    <strong>How Submit works:</strong> click <strong>Submit ratings</strong> → ratings are sent straight to PowderWraps and a big green "Ratings received ✓" banner confirms it.
+    Only if sending fails: red banner with Retry + backup copy / download (<code>PowderWraps-ratings-20261210-lighttopo.json</code>).
+  </div>
+  <div id="list"></div>
+</main>
+<footer>PowderWraps · single-file rater · 20261210-lighttopo · 28 cards · approved V7 template, bindings unchanged · built procedurally, 0 AI</footer>
+<div id="lightbox" onclick="this.classList.remove('open')"><img id="lightboxImg" alt=""/><div class="hint">Click anywhere to close</div></div>
+<div id="toast"></div>
+<script>
+const BATCH = "20261210-lighttopo";
+const WEBHOOK_URL = "";
+const DESIGNS = [{"id": "PWKD261210-01", "name": "#1 Paper Topo Index \u2605 top-5", "motif": "Crimson Peak recipe flipped to white paper: charcoal contours, crimson filled peak + summits, coordinates at tip, legend at tail", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: paper grain RGB(248, 248, 246) \u00b7 lines RGB(40, 41, 45) \u00b7 accent: crimson \u00b7 terrain: fbm \u00b7 contour spacing ~5.0 mm \u00b7 tip: peak + coords \u00b7 tail: legend \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7313).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-01_card.jpg", "full": "img/PWKD261210-01_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-02", "name": "#2 Blueprint Ink", "motif": "White, charcoal ridged contours, navy index lines + 25 mm grid crosses, navy compass at tip, scale bar + north arrow at tail", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: solid RGB(248, 248, 246) \u00b7 lines RGB(40, 41, 45) \u00b7 accent: navy \u00b7 terrain: ridged \u00b7 contour spacing ~4.0 mm \u00b7 tip: compass \u00b7 tail: scale + north \u00b7 grid 25 mm \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7326).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-02_card.jpg", "full": "img/PWKD261210-02_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-03", "name": "#3 Survey Sheet", "motif": "White paper, charcoal contours, forest-green index lines + summits, fine hatching on high ground, legend at the TIP", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: paper grain RGB(248, 248, 246) \u00b7 lines RGB(40, 41, 45) \u00b7 accent: forest \u00b7 terrain: fbm \u00b7 contour spacing ~3.8 mm \u00b7 tip: legend \u00b7 tail: scale + north \u00b7 hatching \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7339).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-03_card.jpg", "full": "img/PWKD261210-03_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-04", "name": "#4 Chalk Ridge", "motif": "White linen weave, black ridged contours, hatching, elevation ruler; no accent", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: linen weave RGB(248, 248, 246) \u00b7 lines RGB(20, 20, 22) \u00b7 accent: none (white/gray only) \u00b7 terrain: ridged \u00b7 contour spacing ~3.4 mm \u00b7 tip: coords + ruler \u00b7 tail: scale + north \u00b7 hatching \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7352).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-04_card.jpg", "full": "img/PWKD261210-04_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-05", "name": "#5 Summit Rings Red", "motif": "White, charcoal summit rings at tip and tail, crimson peak outline + summits, compass at tail", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: solid RGB(248, 248, 246) \u00b7 lines RGB(40, 41, 45) \u00b7 accent: crimson \u00b7 terrain: cone \u00b7 contour spacing ~3.6 mm \u00b7 tip: peak + coords \u00b7 tail: compass \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7365).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-05_card.jpg", "full": "img/PWKD261210-05_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-06", "name": "#6 Glacier Flow Mono", "motif": "White, deep-gray contours flowing lengthwise, navy index lines, north arrow + coordinates at tip, legend at tail", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: solid RGB(248, 248, 246) \u00b7 lines RGB(74, 76, 80) \u00b7 accent: navy \u00b7 terrain: flow \u00b7 contour spacing ~3.4 mm \u00b7 tip: north + coords \u00b7 tail: legend \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7378).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-06_card.jpg", "full": "img/PWKD261210-06_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-07", "name": "#7 Fine Hairline White", "motif": "White, very dense black hairline contours, 7 mm dot grid, compass at tip, legend at tail", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: paper grain RGB(248, 248, 246) \u00b7 lines RGB(20, 20, 22) \u00b7 accent: none (white/gray only) \u00b7 terrain: fbm \u00b7 contour spacing ~2.1 mm \u00b7 tip: compass \u00b7 tail: legend \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7391).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-07_card.jpg", "full": "img/PWKD261210-07_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-08", "name": "#8 Terrace Mono Orange", "motif": "White, terraced deep-gray bands, blaze-orange index lines + summits, elevation ruler", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: solid RGB(248, 248, 246) \u00b7 lines RGB(74, 76, 80) \u00b7 accent: blaze \u00b7 terrain: terrace \u00b7 contour spacing ~3.4 mm \u00b7 tip: coords + ruler \u00b7 tail: scale + north \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7404).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-08_card.jpg", "full": "img/PWKD261210-08_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-09", "name": "#9 Orange Trail White", "motif": "White, charcoal warped contours, blaze-orange dashed trail + survey markers, compass at tip", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: paper grain RGB(248, 248, 246) \u00b7 lines RGB(40, 41, 45) \u00b7 accent: blaze \u00b7 terrain: warp \u00b7 contour spacing ~4.4 mm \u00b7 tip: compass \u00b7 tail: legend \u00b7 dashed trail \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7417).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-09_card.jpg", "full": "img/PWKD261210-09_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-10", "name": "#10 Grid Reference White", "motif": "White, charcoal contours over a full labelled teal coordinate grid with crosshairs, legend at tail", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: solid RGB(248, 248, 246) \u00b7 lines RGB(40, 41, 45) \u00b7 accent: teal \u00b7 terrain: warp \u00b7 contour spacing ~3.8 mm \u00b7 tip: coords \u00b7 tail: legend \u00b7 grid 25 mm \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7430).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-10_card.jpg", "full": "img/PWKD261210-10_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-11", "name": "#11 Sandstone Index \u2605 top-5", "motif": "Crimson Peak recipe on warm beige paper: charcoal contours, crimson filled peak + summits, legend at tail", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: paper grain RGB(226, 212, 184) \u00b7 lines RGB(40, 41, 45) \u00b7 accent: crimson \u00b7 terrain: fbm \u00b7 contour spacing ~5.0 mm \u00b7 tip: peak + coords \u00b7 tail: legend \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7443).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-11_card.jpg", "full": "img/PWKD261210-11_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-12", "name": "#12 Desert Survey", "motif": "Beige speckle stone, black ridged contours, rust index lines + summits, legend at the TIP, compass at tail", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: stone speckle RGB(226, 212, 184) \u00b7 lines RGB(20, 20, 22) \u00b7 accent: rust \u00b7 terrain: ridged \u00b7 contour spacing ~3.8 mm \u00b7 tip: legend \u00b7 tail: compass \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7456).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-12_card.jpg", "full": "img/PWKD261210-12_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-13", "name": "#13 Dune Terrace", "motif": "Light beige, terraced deep-gray bands, rust index lines, elevation ruler", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: paper grain RGB(232, 221, 198) \u00b7 lines RGB(74, 76, 80) \u00b7 accent: rust \u00b7 terrain: terrace \u00b7 contour spacing ~3.4 mm \u00b7 tip: coords + ruler \u00b7 tail: scale + north \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7469).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-13_card.jpg", "full": "img/PWKD261210-13_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-14", "name": "#14 Kraft Hairline", "motif": "Kraft tan, dense black hairline contours with dot grid, north arrow + coordinates; no accent", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: paper grain RGB(214, 198, 168) \u00b7 lines RGB(20, 20, 22) \u00b7 accent: none (white/gray only) \u00b7 terrain: fbm \u00b7 contour spacing ~2.2 mm \u00b7 tip: north + coords \u00b7 tail: scale \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7482).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-14_card.jpg", "full": "img/PWKD261210-14_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-15", "name": "#15 Canyon Rings", "motif": "Beige linen, charcoal rings around summits, rust peak outline + compass at tail", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: linen weave RGB(226, 212, 184) \u00b7 lines RGB(40, 41, 45) \u00b7 accent: rust \u00b7 terrain: cone \u00b7 contour spacing ~3.6 mm \u00b7 tip: peak + coords \u00b7 tail: compass \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7495).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-15_card.jpg", "full": "img/PWKD261210-15_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-16", "name": "#16 Parchment Grid", "motif": "Light beige, charcoal contours, forest-green 20 mm grid crosses and index lines, legend at tip", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: paper grain RGB(232, 221, 198) \u00b7 lines RGB(40, 41, 45) \u00b7 accent: forest \u00b7 terrain: fbm \u00b7 contour spacing ~4.0 mm \u00b7 tip: legend \u00b7 tail: scale \u00b7 grid 20 mm \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7508).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-16_card.jpg", "full": "img/PWKD261210-16_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-17", "name": "#17 Field Notes Trail", "motif": "Beige speckle, lengthwise charcoal flow contours, forest dashed trail + markers, north arrow at tip", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: stone speckle RGB(232, 221, 198) \u00b7 lines RGB(40, 41, 45) \u00b7 accent: forest \u00b7 terrain: flow \u00b7 contour spacing ~3.6 mm \u00b7 tip: north + coords \u00b7 tail: legend \u00b7 dashed trail \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7521).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-17_card.jpg", "full": "img/PWKD261210-17_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-18", "name": "#18 Sepia Ridge Hatch", "motif": "Tan paper, deep-gray ridged contours with fine hatching, compass at tip; no accent", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: paper grain RGB(214, 198, 168) \u00b7 lines RGB(74, 76, 80) \u00b7 accent: none (white/gray only) \u00b7 terrain: ridged \u00b7 contour spacing ~3.4 mm \u00b7 tip: compass \u00b7 tail: scale + north \u00b7 hatching \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7534).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-18_card.jpg", "full": "img/PWKD261210-18_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-19", "name": "#19 Navy Chart Sand", "motif": "Beige linen, charcoal ridged contours, navy index lines + compass + summits, legend at tail", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: linen weave RGB(232, 221, 198) \u00b7 lines RGB(40, 41, 45) \u00b7 accent: navy \u00b7 terrain: ridged \u00b7 contour spacing ~4.2 mm \u00b7 tip: compass \u00b7 tail: legend \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7547).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-19_card.jpg", "full": "img/PWKD261210-19_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-20", "name": "#20 Oat Coordinate", "motif": "Beige paper, black contours + dot grid, legend at tip, crimson peak outline and coordinate block at the TAIL", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: paper grain RGB(226, 212, 184) \u00b7 lines RGB(20, 20, 22) \u00b7 accent: crimson \u00b7 terrain: fbm \u00b7 contour spacing ~4.0 mm \u00b7 tip: legend \u00b7 tail: peak + coords \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7560).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-20_card.jpg", "full": "img/PWKD261210-20_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-21", "name": "#21 Blaze Contour", "motif": "Bright orange ground, black contours, cream compass + summit triangles, legend at tail", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: solid RGB(242, 112, 30) \u00b7 lines RGB(20, 20, 22) \u00b7 accent: cream \u00b7 terrain: fbm \u00b7 contour spacing ~4.2 mm \u00b7 tip: compass \u00b7 tail: legend \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7573).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-21_card.jpg", "full": "img/PWKD261210-21_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-22", "name": "#22 Burnt Orange Recon", "motif": "Burnt orange ground, cream ridged contours, black dashed trail + survey markers, cream peak outline", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: solid RGB(190, 74, 24) \u00b7 lines RGB(250, 242, 226) \u00b7 accent: black \u00b7 terrain: ridged \u00b7 contour spacing ~3.8 mm \u00b7 tip: peak + coords \u00b7 tail: scale + north \u00b7 dashed trail \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7586).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-22_card.jpg", "full": "img/PWKD261210-22_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-23", "name": "#23 Goldenrod Survey \u2605 top-5", "motif": "Goldenrod yellow ground, black contours, red index lines + filled peak, legend at tail", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: solid RGB(246, 200, 44) \u00b7 lines RGB(20, 20, 22) \u00b7 accent: red \u00b7 terrain: fbm \u00b7 contour spacing ~4.2 mm \u00b7 tip: peak + coords \u00b7 tail: legend \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7599).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-23_card.jpg", "full": "img/PWKD261210-23_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-24", "name": "#24 Mustard Grid", "motif": "Mustard yellow ground, black warped contours, grid crosses + hatching, compass + coordinates at tip; no accent", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: solid RGB(222, 172, 36) \u00b7 lines RGB(20, 20, 22) \u00b7 accent: none (white/gray only) \u00b7 terrain: warp \u00b7 contour spacing ~3.8 mm \u00b7 tip: coords + compass \u00b7 tail: scale + north \u00b7 grid 25 mm \u00b7 hatching \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7612).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-24_card.jpg", "full": "img/PWKD261210-24_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-25", "name": "#25 Signal Red Topo \u2605 top-5", "motif": "Signal red ground, cream contours, black filled peak + summits, legend at tail", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: solid RGB(200, 36, 34) \u00b7 lines RGB(250, 242, 226) \u00b7 accent: black \u00b7 terrain: fbm \u00b7 contour spacing ~4.4 mm \u00b7 tip: peak + coords \u00b7 tail: legend \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7625).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-25_card.jpg", "full": "img/PWKD261210-25_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-26", "name": "#26 Cardinal Terrace", "motif": "Deep cardinal red ground, white terraced bands, elevation ruler, compass at tail; no accent", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: solid RGB(140, 22, 32) \u00b7 lines RGB(246, 244, 240) \u00b7 accent: none (white/gray only) \u00b7 terrain: terrace \u00b7 contour spacing ~3.4 mm \u00b7 tip: coords + ruler \u00b7 tail: compass \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7638).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-26_card.jpg", "full": "img/PWKD261210-26_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-27", "name": "#27 Forest Cartographer \u2605 top-5", "motif": "Forest green ground, cream ridged contours + hatching, gold index lines, compass + summits, legend at tail", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: solid RGB(34, 82, 56) \u00b7 lines RGB(250, 242, 226) \u00b7 accent: gold \u00b7 terrain: ridged \u00b7 contour spacing ~3.8 mm \u00b7 tip: compass \u00b7 tail: legend \u00b7 hatching \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7651).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-27_card.jpg", "full": "img/PWKD261210-27_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}, {"id": "PWKD261210-28", "name": "#28 Deep Pine Recon", "motif": "Deep pine green ground, sand contours, blaze-orange dashed trail + markers, sand peak outline", "ctx": {"group": "Light Topo family (Dan Dec 10: same as the dark set on white + beige grounds, plus 2 orange, 2 yellow, 2 red, 2 forest green)", "trend": "Dark Topo family look (Dan: your best work) on light + color grounds", "model": "Procedural Python (noise heightfield + contour distance field) \u00b7 0 AI \u00b7 0 Kittl tokens", "intent": "Ground: solid RGB(24, 60, 42) \u00b7 lines RGB(230, 214, 172) \u00b7 accent: blazeo \u00b7 terrain: warp \u00b7 contour spacing ~4.0 mm \u00b7 tip: peak + coords \u00b7 tail: scale + north \u00b7 dashed trail \u00b7 supplementary lines \u00b7 survey markers \u00b7 summit triangles \u00b7 index elevations", "sidecar": true, "cost": "0 AI generations \u00b7 0 Kittl tokens", "size": "Skis2 Master 969\u00d712319 px (164\u00d72086 mm) + Snowboard2 Master 2001\u00d710725 px (338.7\u00d71816 mm) @150 ppi", "flags": "mockup cover-fit crops ~3.5\u20134.3% off each ski end and ~1.6% off each board end (print files are full)", "prompt": "No prompt \u2014 built from spec in gen.py/specs.py (seed 7664).", "prompt_source": "summary", "tier": "House design", "product": "Skis + Board"}, "kind": "board+matching", "img": "img/PWKD261210-28_card.jpg", "full": "img/PWKD261210-28_card_full.jpg", "rate": "", "note": "", "section": "lighttopo", "suggestion_applied": ""}];
+;
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 4500);
+}
+
+function escapeHtml(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function sectionTitle(sec) {
+  if (sec === 'current') return 'Current style — galaxy, blended color, famous art, jeeps, Colorado topo';
+  if (sec === 'men') return 'Men 18–50';
+  if (sec === 'women') return 'Women 25–40';
+  if (sec === 'kids') return 'Kids under 13';
+  if (sec === 'lighttopo') return 'Light Topo family — 28 designs (PWKD261210-01…28)';
+  if (sec === 'kittl') return 'Round 3 — true ski-length compositions (5 designs)';
+  if (sec === 'redesign') return 'Redesign — from your Maybes';
+  return 'Designs';
+}
+
+
+function openLb(src) {
+  const lb = document.getElementById('lightbox');
+  document.getElementById('lightboxImg').src = src;
+  lb.classList.add('open');
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('open'); });
+
+function render() {
+  const root = document.getElementById('list');
+  root.innerHTML = '';
+  let lastSection = '';
+  DESIGNS.forEach((d, i) => {
+    if (d.section !== lastSection) {
+      lastSection = d.section;
+      const h = document.createElement('div');
+      h.className = 'section-h';
+      h.textContent = sectionTitle(d.section);
+      root.appendChild(h);
+    }
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.dataset.id = d.id;
+    const rates = [0,1,2].map(v => {
+      const labels = {0:'0 Bad', 1:'1 Maybe', 2:'2 Keep'};
+      return `<label class="rate"><input type="radio" name="rate_${d.id}" value="${v}"/> ${labels[v]}</label>`;
+    }).join('');
+    const hint = d.suggestion_applied ? `<p class="hint">Applied: ${escapeHtml(d.suggestion_applied)}</p>` : '';
+    card.innerHTML = `
+      <div class="quad"><div class="thumb-wrap" onclick="openLb(DESIGNS[${i}].full || DESIGNS[${i}].img)"><p class="cap">Print art · Skis2 Master on V7 · Snowboard2 Master on V7 · Crimson Peak (best seller) · 100% crops — tap to enlarge</p><img src="${d.img}" alt="${d.id} graphic, board, spread pair, matching pair"/></div>${d.ctx ? `<div class="pwinfo"><div><b>${d.id}</b>${['tier','product'].filter(k => d.ctx[k]).map(k => ` · <b>${k[0].toUpperCase()+k.slice(1)}:</b> ${escapeHtml(d.ctx[k])}`).join('')}</div><div><b>Group:</b> ${escapeHtml(d.ctx.group)} · <b>Trend:</b> ${escapeHtml(d.ctx.trend)} · <b>Model:</b> ${escapeHtml(d.ctx.model)}</div>${d.ctx.intent ? `<div><b>Intent:</b> ${escapeHtml(d.ctx.intent)}</div>` : ''}${!d.ctx.sidecar ? `<div><b>Cost / Size / Flags:</b> no Bob Ross sidecar for this design</div>` : ''}${d.ctx.sidecar ? `<div><b>Cost:</b> ${escapeHtml(d.ctx.cost || 'not recorded')} · <b>Size:</b> ${escapeHtml(d.ctx.size || 'not recorded')} · <b>Flags:</b> ${escapeHtml(d.ctx.flags || 'none')}${d.ctx.sidecar_error ? ' · ' + escapeHtml(d.ctx.sidecar_error) : ''}</div>` : ''}<details open><summary>Build note${d.ctx.prompt_source === 'sidecar' ? ' (as used, from Bob Ross sidecar)' : ''}</summary><p class="pwprompt">${escapeHtml(d.ctx.prompt)}</p></details>${d.ctx.prompt_mismatch ? `<details class="pwmis"><summary>⚠ Prompt used differs from the brief</summary><p class="pwprompt">${escapeHtml(d.ctx.prompt_brief)}</p></details>` : ''}<div class="pwhint">Rate it for its target group.</div></div>` : ''}</div>
+      <div class="meta">
+        <h2>${d.id} · ${escapeHtml(d.name)}</h2>
+        <p class="motif">${escapeHtml(d.motif)}</p>
+        ${hint}
+        <div class="rates" data-id="${d.id}">${rates}</div>
+        <textarea placeholder="Suggestion (optional)" data-suggestion="${d.id}"></textarea>
+      </div>`;
+    root.appendChild(card);
+    card.querySelectorAll('input[type=radio]').forEach(inp => {
+      inp.addEventListener('change', () => {
+        card.querySelectorAll('.rates label').forEach(l => l.className = 'rate');
+        inp.closest('label').classList.add('rate', 'sel-' + inp.value);
+      });
+    });
+  });
+}
+
+function collect() {
+  const items = [];
+  DESIGNS.forEach(d => {
+    const checked = document.querySelector(`input[name="rate_${d.id}"]:checked`);
+    const noteEl = document.querySelector(`textarea[data-suggestion="${d.id}"]`);
+    items.push({
+      id: d.id,
+      kind: d.kind,
+      name: d.name,
+      rating: checked ? Number(checked.value) : null,
+      suggestion: noteEl ? noteEl.value.trim() : ''
+    });
+  });
+  return {
+    type: 'POWDERWRAPS_RATINGS',
+    version: '0-1-2',
+    batch: BATCH,
+    submitted_at: new Date().toISOString(),
+    items
+  };
+}
+
+function payloadText(data) {
+  const lines = [`POWDERWRAPS_RATINGS version=0-1-2 date=${data.batch}`];
+  data.items.forEach(it => {
+    const v = it.rating === null ? '' : String(it.rating);
+    const note = (it.suggestion || '').replace(/\r?\n/g, ' ').replace(/\|/g, '/');
+    lines.push(`${it.id}|${v}|${note}`);
+  });
+  return lines.join('\n');
+}
+
+async function doSubmit() {
+  const data = collect();
+  const missing = data.items.filter(i => i.rating === null);
+  if (missing.length) {
+    if (!confirm(`${missing.length} designs still unrated. Submit anyway?`)) return;
+  }
+  const text = payloadText(data);
+  const jsonStr = JSON.stringify(data, null, 2);
+  const blob = new Blob([jsonStr], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `PowderWraps-ratings-${BATCH}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  try { await navigator.clipboard.writeText(text); } catch (e) {}
+
+  let webhookMsg = '';
+  if (WEBHOOK_URL) {
+    try {
+      const res = await fetch(WEBHOOK_URL, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: jsonStr,
+        mode: 'cors'
+      });
+      webhookMsg = res.ok ? ' Webhook delivered.' : ` Webhook status ${res.status}.`;
+    } catch (e) {
+      webhookMsg = ' Webhook blocked by browser — attach the downloaded JSON in chat.';
+    }
+  } else {
+    webhookMsg = ' Attach the downloaded JSON in PowderWraps Intel chat (webhook URL not set yet).';
+  }
+  toast('Downloaded ratings file.' + webhookMsg);
+}
+
+document.getElementById('submitBtn').addEventListener('click', doSubmit);
+document.getElementById('copyBtn').addEventListener('click', async () => {
+  const text = payloadText(collect());
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('Payload copied — paste into PowderWraps Intel chat.');
+  } catch (e) {
+    prompt('Copy this payload:', text);
+  }
+});
+
+render();
+</script>
+<!-- PW_SUBMIT_V2 BEGIN -->
+<script>var PW_PACK_ID = "20261210-lighttopo";</script>
+<style>
+  /* PW_SUBMIT_V2: sends ratings to PowderWraps (public ntfy mailbox, no keys) + big on-page confirmation */
+  #copyBtn, #payloadBox { display:none !important; }
+  #pwNameWrap { display:flex; align-items:center; gap:6px; color:#fff; font-size:13px; font-weight:600; }
+  #pwName { border:1px solid #666; border-radius:8px; padding:9px 10px; font:inherit; font-size:14px; width:150px; background:#222; color:#fff; }
+  #pwName::placeholder { color:#aaa; }
+  #submitBtn { background:#0a7a3e !important; color:#fff !important; min-width:150px; }
+  #submitBtn:hover { background:#086632 !important; }
+  #submitBtn[disabled] { opacity:.85; cursor:default; }
+  #pwOverallWrap { background:#fff; border:1px solid #ddd; border-radius:12px; padding:12px 14px; margin:8px 0 16px; }
+  #pwOverallWrap h3 { margin:0 0 8px; font-size:14px; }
+  #pwBottomBar { display:flex; justify-content:center; margin:6px 0 60px; }
+  #pwBottomBar button { background:#0a7a3e; color:#fff; font-size:16px; padding:14px 26px; border-radius:10px; }
+  #pwBottomBar button[disabled] { opacity:.85; cursor:default; }
+  #pwBanner { display:none; position:fixed; left:50%; top:12px; transform:translateX(-50%); z-index:60; width:min(700px,94vw);
+              border-radius:14px; padding:18px 48px 18px 20px; box-shadow:0 12px 34px rgba(0,0,0,.4); font-size:14px; line-height:1.45; }
+  #pwBanner.show { display:block; }
+  #pwBanner.ok { background:#0a7a3e; color:#fff; }
+  #pwBanner.err { background:#b3261e; color:#fff; }
+  #pwBanner.busy { background:#1f2a44; color:#fff; }
+  #pwBanner.warn { background:#a15c00; color:#fff; }
+  #pwBanner .pw-big { display:block; font-size:22px; font-weight:800; margin-bottom:4px; }
+  #pwBanner .pw-x { position:absolute; right:10px; top:8px; background:transparent; color:#fff; font-size:22px; padding:4px 10px; }
+  #pwBanner .pw-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  #pwBanner .pw-row button { background:#fff; color:#111; }
+  #pwBanner .pw-row button.pw-retry { background:#111; color:#fff; font-size:16px; }
+  #pwBanner pre { white-space:pre-wrap; word-break:break-word; background:rgba(255,255,255,.95); color:#111; border-radius:8px; padding:8px 10px; max-height:30vh; overflow:auto; font-size:12px; user-select:all; margin:10px 0 0; }
+  .pw-spin { display:inline-block; width:15px; height:15px; border:3px solid currentColor; border-right-color:transparent; border-radius:50%; animation:pwspin .7s linear infinite; vertical-align:-2px; margin-right:8px; }
+  @keyframes pwspin { to { transform:rotate(360deg); } }
+</style>
+<script>
+(function () {
+  'use strict';
+  var CFG = { topic: "pw-ratings-71692fd9368a4505f5b6d095", endpoints: ["https://ntfy.sh", "https://ntfy.envs.net"] };
+  var PACK = (typeof PW_PACK_ID !== 'undefined' && PW_PACK_ID) ? PW_PACK_ID : (typeof BATCH !== 'undefined' ? BATCH : 'unknown');
+  var BOT = /[?&]pwbot=1\b/.test(location.search);
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+  // ---- UI wiring (replaces the old download-only Submit) ----
+  var old = $('submitBtn');
+  var btn = old.cloneNode(true);           // clone drops the legacy click listener
+  old.parentNode.replaceChild(btn, old);
+  btn.textContent = 'Submit ratings';
+  var nameWrap = document.createElement('label');
+  nameWrap.id = 'pwNameWrap';
+  nameWrap.innerHTML = 'Your name <input id="pwName" type="text" placeholder="Dan" autocomplete="name" maxlength="40"/>';
+  btn.parentNode.insertBefore(nameWrap, btn);
+  try { $('pwName').value = localStorage.getItem('pw_reviewer_name') || ''; } catch (e) {}
+  var list = $('list');
+  var overall = document.createElement('div');
+  overall.id = 'pwOverallWrap';
+  overall.innerHTML = '<h3>Overall notes (optional)</h3><textarea id="pwOverall" placeholder="Anything about this pack as a whole"></textarea>';
+  var bottom = document.createElement('div');
+  bottom.id = 'pwBottomBar';
+  bottom.innerHTML = '<button type="button" id="pwSubmitBottom">Submit ratings</button>';
+  if (list && list.parentNode) { list.parentNode.insertBefore(bottom, list.nextSibling); list.parentNode.insertBefore(overall, bottom); }
+  var banner = document.createElement('div');
+  banner.id = 'pwBanner'; banner.setAttribute('role', 'status'); banner.setAttribute('aria-live', 'assertive');
+  document.body.appendChild(banner);
+  var legend = document.querySelector('.legend');
+  if (legend && /How Submit works/.test(legend.textContent)) {
+    legend.innerHTML = '<strong>How Submit works:</strong> rate the designs, type your name if you are not Dan (blank = Dan), then click <strong>Submit ratings</strong>. ' +
+      'Your ratings go straight to PowderWraps and a big green <strong>&ldquo;Ratings received &check;&rdquo;</strong> banner confirms it. ' +
+      'If sending ever fails you get a red banner with <strong>Retry</strong> plus a backup copy / download.';
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('header p'), function (p) {
+    p.innerHTML = p.innerHTML.replace('Submit downloads ratings JSON.', 'Submit sends your ratings to PowderWraps.');
+  });
+  function buttons() { return [btn, $('pwSubmitBottom')].filter(Boolean); }
+  function setButtons(html, disabled) { buttons().forEach(function (b) { b.innerHTML = html; b.disabled = !!disabled; }); }
+
+  function showBanner(kind, html) {
+    banner.className = 'show ' + kind;
+    banner.innerHTML = html + (kind === 'busy' ? '' : '<button type="button" class="pw-x" aria-label="Close">&times;</button>');
+    var x = banner.querySelector('.pw-x'); if (x) x.onclick = function () { banner.className = ''; };
+  }
+
+  // ---- data ----
+  function newSid() {
+    var a = new Uint8Array(8); (window.crypto || window.msCrypto).getRandomValues(a);
+    return Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  function gather() {
+    var data = (typeof collect === 'function') ? collect() : { batch: PACK, items: [] };
+    var text = (typeof payloadText === 'function') ? payloadText(data) : '';
+    var entered = (($('pwName') || {}).value || '').trim();
+    var reviewer = entered || 'Dan';
+    var perDesign = {};
+    data.items.forEach(function (i) { if (i.suggestion) perDesign[i.id] = i.suggestion; });
+    return {
+      type: 'POWDERWRAPS_SUBMISSION', schema: 1, sid: newSid(),
+      pack: PACK, batch: data.batch, reviewer: reviewer, reviewer_entered: entered,
+      bot_test: BOT || /^bot-?test$/i.test(entered),
+      submitted_at: new Date().toISOString(),
+      page: location.origin + location.pathname,
+      rated: data.items.filter(function (i) { return i.rating !== null; }).length,
+      total: data.items.length,
+      ratings: data.items.map(function (i) { return { id: i.id, name: i.name, kind: i.kind, rating: i.rating, note: i.suggestion || '' }; }),
+      notes: { overall: (($('pwOverall') || {}).value || '').trim(), per_design: perDesign },
+      payload: text
+    };
+  }
+  function b64utf8(s) {
+    var bytes = new TextEncoder().encode(s), bin = '';
+    for (var i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    return btoa(bin);
+  }
+  function messages(sub) {   // ntfy keeps messages <= 4096 bytes as text; split bigger ones
+    var s = JSON.stringify(sub);
+    if (new TextEncoder().encode(s).length <= 3800) return [s];
+    var b = b64utf8(s), size = 3000, n = Math.ceil(b.length / size), out = [];
+    for (var i = 0; i < n; i++) out.push('PWCHUNK ' + sub.sid + ' ' + (i + 1) + '/' + n + ' ' + b.slice(i * size, (i + 1) * size));
+    return out;
+  }
+  async function postOne(base, msgs, tags) {
+    var last = null;
+    for (var i = 0; i < msgs.length; i++) {
+      var ctl = new AbortController(), t = setTimeout(function () { ctl.abort(); }, 15000);
+      try {
+        var r = await fetch(base + '/' + CFG.topic + '?tags=' + encodeURIComponent(tags), { method: 'POST', body: msgs[i], cache: 'no-store', signal: ctl.signal });
+        if (!r.ok) throw new Error(base.replace('https://', '') + ' answered HTTP ' + r.status);
+        var j = await r.json().catch(function () { return {}; });
+        if (!j.id) throw new Error(base.replace('https://', '') + ' gave no receipt');
+        last = j.id;
+      } catch (e) {
+        var host = base.replace('https://', '');
+        if (e && e.name === 'AbortError') throw new Error(host + ' timed out');
+        if (e && e.name === 'TypeError') throw new Error('could not reach ' + host);
+        throw e;
+      } finally { clearTimeout(t); }
+    }
+    return { base: base, id: last };
+  }
+  function anySuccess(promises) {   // like Promise.any, works on older Safari
+    return new Promise(function (resolve, reject) {
+      var errs = [], left = promises.length;
+      promises.forEach(function (p) { p.then(resolve, function (e) { errs.push(e && e.message ? e.message : String(e)); if (--left === 0) reject(errs); }); });
+    });
+  }
+
+  // ---- backup actions (only offered after a failure) ----
+  function copyText(s) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(s);
+    return new Promise(function (res, rej) {
+      var ta = document.createElement('textarea'); ta.value = s; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy') ? res() : rej(); } catch (e) { rej(e); } ta.remove();
+    });
+  }
+  function download(sub) {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(sub, null, 2)], { type: 'application/json' }));
+    a.download = 'PowderWraps-ratings-' + sub.pack + '-' + sub.reviewer.replace(/[^A-Za-z0-9_-]+/g, '_') + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // ---- submit ----
+  var sending = false;
+  async function send(sub) {
+    if (sending) return;
+    sending = true;
+    setButtons('<span class="pw-spin"></span>Sending&hellip;', true);
+    showBanner('busy', '<span class="pw-big"><span class="pw-spin"></span>Sending your ratings&hellip;</span>Please keep this page open for a moment.');
+    var msgs = messages(sub), tags = 'pwratings' + (sub.bot_test ? ',bot-test' : '');
+    try {
+      var res = await anySuccess(CFG.endpoints.map(function (b) { return postOne(b, msgs, tags); }));
+      try { localStorage.setItem('pw_reviewer_name', sub.reviewer_entered); } catch (e) {}
+      var when = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      showBanner('ok', '<span class="pw-big">Ratings received &check; (' + sub.rated + ' design' + (sub.rated === 1 ? '' : 's') + ') &mdash; thank you</span>' +
+        'From <b>' + esc(sub.reviewer) + '</b> &middot; pack ' + esc(sub.pack) + ' &middot; ' + when + ' &middot; receipt ' + esc(res.id) +
+        (sub.total - sub.rated > 0 ? '<br/>' + (sub.total - sub.rated) + ' design(s) left blank.' : '') +
+        '<br/>Nothing else to do. Change anything and you can submit again.');
+      setButtons('Sent &check;', true);
+      document.body.setAttribute('data-pw-submit', 'ok');
+    } catch (errs) {
+      showBanner('err', '<span class="pw-big">Ratings NOT sent &#10007;</span>' +
+        'Your ratings did not reach PowderWraps (' + esc([].concat(errs).join('; ')) + '). Check your connection and tap Retry.' +
+        '<div class="pw-row"><button type="button" class="pw-retry">Retry</button><button type="button" class="pw-copy">Copy ratings (backup)</button><button type="button" class="pw-dl">Download file (backup)</button></div>' +
+        '<pre>' + esc(sub.payload) + '</pre>');
+      banner.querySelector('.pw-retry').onclick = function () { send(sub); };   // same sid -> no duplicates
+      banner.querySelector('.pw-copy').onclick = function (ev) { copyText(sub.payload).then(function () { ev.target.textContent = 'Copied ✓ — paste it to PowderWraps'; }, function () { ev.target.textContent = 'Select the text below and copy it'; }); };
+      banner.querySelector('.pw-dl').onclick = function () { download(sub); };
+      setButtons('Submit ratings', false);
+      document.body.setAttribute('data-pw-submit', 'error');
+    } finally { sending = false; }
+  }
+  function onSubmit() {
+    var sub = gather();
+    if (sub.rated === 0 && !sub.notes.overall && !Object.keys(sub.notes.per_design).length) {
+      showBanner('warn', '<span class="pw-big">Nothing to send yet</span>Pick 0 / 1 / 2 on at least one design, then tap Submit.');
+      return;
+    }
+    send(sub);
+  }
+  buttons().forEach(function (b) { b.addEventListener('click', onSubmit); });
+  window.doSubmit = onSubmit;
+  function rearm() { if (!sending && btn.disabled) setButtons('Submit updated ratings', false); }
+  document.addEventListener('change', rearm, true);
+  document.addEventListener('input', rearm, true);
+})();
+</script>
+<!-- PW_SUBMIT_V2 END -->
+
+<!-- PW_MAILTO BEGIN: durable record = the email Dan sends -->
+<script>
+(function () {
+  'use strict';
+  var TO = "dan@powderwraps.com";
+  function $(id) { return document.getElementById(id); }
+  function mailBody() {
+    var data = collect();
+    var who = (($('pwName') || {}).value || '').trim() || 'Dan';
+    var groups = {2: [], 1: [], 0: []};
+    data.items.forEach(function (i) { if (i.rating !== null) groups[i.rating].push(i.id.split('-').pop()); });
+    var lines = ['PowderWraps ratings - pack ' + BATCH + ' - from ' + who, '',
+      '2 Approve: ' + (groups[2].join(' ') || '-'),
+      '1 Maybe: ' + (groups[1].join(' ') || '-'),
+      '0 Bad: ' + (groups[0].join(' ') || '-'), '',
+      'Just tap Send. This email is the saved record of your ratings.', '',
+      '--- machine copy (do not edit) ---'];
+    var pt = payloadText(data).split('\n');
+    pt[0] += ' pack=' + BATCH + ' reviewer=' + who.replace(/\s+/g, '_');
+    lines.push(pt.join('\n'));
+    var ov = (($('pwOverall') || {}).value || '').trim().replace(/\r?\n/g, ' ');
+    if (ov) lines.push('OVERALL|' + ov.replace(/\|/g, '/'));
+    lines.push('--- end ---');
+    var rated = data.items.filter(function (i) { return i.rating !== null; }).length;
+    return { subject: 'PowderWraps ratings ' + BATCH + ' (' + rated + ' rated)', body: lines.join('\n'), rated: rated };
+  }
+  function href() {
+    var m = mailBody();
+    return 'mailto:' + TO + '?subject=' + encodeURIComponent(m.subject) + '&body=' + encodeURIComponent(m.body);
+  }
+  window.pwMailHref = href;
+  function openMail() {
+    var a = document.createElement('a'); a.href = href(); a.style.display = 'none';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  // capture phase: runs on the same tap, before the ntfy send, so the browser allows the mail app to open
+  document.addEventListener('click', function (ev) {
+    var t = ev.target && ev.target.closest ? ev.target.closest('#submitBtn, #pwSubmitBottom') : null;
+    if (!t || t.disabled) return;
+    if (mailBody().rated === 0) return;
+    openMail();
+  }, true);
+  // add a permanent "Email my ratings" button + note
+  var bar = $('pwBottomBar');
+  if (bar) {
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'pwMailBtn';
+    b.textContent = 'Email my ratings again'; b.style.cssText = 'margin-left:10px;background:#111;color:#fff';
+    b.onclick = openMail; bar.appendChild(b);
+  }
+  var legend = document.querySelector('.legend');
+  if (legend) legend.innerHTML += '<br/><strong>Saved by email:</strong> Submit also opens an email to ' + TO +
+    ' with your ratings filled in. <strong>Tap Send</strong> &mdash; that email is the permanent record and is what files the designs into Approved / Maybe / Backup.';
+})();
+</script>
+<!-- PW_MAILTO END -->
+</body>
+</html>
